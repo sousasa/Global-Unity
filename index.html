@@ -1,0 +1,48 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Global Unity</title><link rel="icon" href="/unity.png">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#020711;color:#f1f9ff;--ice:#66f1da;--gold:#ffbd60;--muted:#91a9c2;--border:#24415b;--mono:'DejaVu Sans Mono',Consolas,monospace;font:1rem Lato,'Segoe UI',sans-serif}
+html{font-size:clamp(11px,min(1.06vw,1.9vh),36px)}
+#stars,#globe,#layer{position:fixed;inset:0;width:100%;height:100%;touch-action:none}#stars{background:radial-gradient(ellipse at 50% 52%,#084266 0,#071b31 37%,transparent 70%),radial-gradient(ellipse at 12% 72%,#111131,transparent 62%),#020611}
+#globe{cursor:grab}#globe:active{cursor:grabbing}#layer{pointer-events:none}
+header,footer,.row,.tools,.brand,.search,.modes,button,.ev,.key{display:flex;align-items:center;gap:.7rem}header,footer,.row{justify-content:space-between}
+header,footer{position:fixed;left:0;right:0;padding:0 2.1rem;z-index:3;background:#040d1be8}
+header{height:5rem;top:0;border-bottom:1px solid var(--border)}footer{bottom:0;height:2.9rem;border-top:1px solid var(--border);font: .81rem var(--mono);color:var(--muted)}
+.brand{font-weight:900;font-size:1.44rem;letter-spacing:.1em}.brand span{color:var(--ice);font-weight:400}.brand img{width:3.1rem}
+button,input{color:inherit;font:inherit}button,.search,.tools{background:#0c1d31;border:1px solid #29485f;border-radius:.55rem;padding:.7rem 1rem}button{cursor:pointer;justify-content:center;font-weight:bold}button:hover,button:focus-visible,.search:focus-within{border-color:var(--ice);color:var(--ice)}button[aria-pressed=true]{color:var(--ice);background:#103438;border-color:#277069}
+.search{position:absolute;left:50%;transform:translateX(-50%);width:32vw;color:var(--ice)}input{width:100%;border:0;outline:none;background:none;color:#fff}input::placeholder{color:#abc0d4}
+#results{position:absolute;top:110%;left:0;right:0;box-shadow:0 1rem 3rem #0009;border-radius:.5rem;overflow:hidden}
+#results button{color:white;justify-content:space-between;width:100%;border-radius:0;text-align:left}#results button:hover{background:#10455a}
+aside{position:fixed;top:12.3%;bottom:11.8%;width:21.6rem;max-width:24%;display:flex;flex-direction:column;justify-content:center;gap:1rem;pointer-events:none}
+#west{left:1.8rem}#east{right:1.8rem}
+section{background:linear-gradient(133deg,#0a1e32ed,#06111edd);border:1px solid #284962;border-radius:1.05rem;padding:1.2rem;pointer-events:auto;box-shadow:0 1rem 3rem #0003}
+h2,h3,p{margin:0}h2{font-size:1.21rem;letter-spacing:.005em}h3{font: .83rem var(--mono);letter-spacing:.11em;color:var(--ice)}small,.minor{color:var(--muted);font-size:.85rem}small{font-family:var(--mono);font-size:.76rem}.big{font-weight:900;font-size:3.4rem;line-height:1.26;letter-spacing:-.03em}strong{font-size:1.6rem}
+a{color:var(--ice);text-underline-offset:.18rem;text-decoration:none}a:hover{text-decoration:underline}
+#bars{height:6.8rem;display:flex;gap:.21rem;align-items:flex-end;margin:.75rem 0 .35rem;background:repeating-linear-gradient(0deg,#28455b77 0 1px,transparent 1px 25%)}
+#bars i{flex:1;border-radius:.19rem .19rem 0 0;background:linear-gradient(#ffcf86,#ff8845)}.legend{display:flex;flex-direction:column;gap:.7rem;flex:1}.key{font-size:.86rem;gap:.45rem}.key i{width:.6rem;height:.6rem;border-radius:50%}.key b{margin-left:auto}.donut{width:6.6rem;aspect-ratio:1;display:grid;place-items:center;border-radius:50%}.donut b{width:72%;aspect-ratio:1;display:grid;place-items:center;background:#0b1928;border-radius:50%;font-size:1.88rem}
+.ev{width:100%;text-align:left;background:none;border:none;border-top:1px solid #22384d;border-radius:0;justify-content:start;padding:.74rem 0;font-size:.94rem}.ev:hover{border-color:#355775}.ev>span{flex:1;min-width:0}.ev b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;margin-bottom:.26rem}.ev em{font:bold .88rem var(--mono);color:var(--gold);background:#39251e;padding:.53rem .4rem;border-radius:.4rem;min-width:3.35rem;text-align:center}.ev:last-child{padding-bottom:0}.ev:after{content:"↗";color:var(--muted)}
+section h2{margin-bottom:.82rem}.split{margin:1.1rem 0;gap:1rem}.ev.nat em{color:var(--ice);background:#0b353a}
+.tools{position:fixed;bottom:6.4%;left:50%;transform:translateX(-50%);background:#071323ee;padding:.42rem;gap:.3rem;border-radius:.95rem;white-space:nowrap}.tools button{padding:.64rem .87rem;background:transparent;border-color:transparent}.tools button:hover{background:#112941}
+#coords{color:#befdf4;white-space:nowrap}#hint{position:fixed;top:10.8%;left:50%;transform:translateX(-50%);font:.87rem var(--mono);color:#c7dbee;pointer-events:none;white-space:nowrap;text-shadow:0 1px 6px #000}
+#info{position:fixed;left:50%;top:47%;transform:translate(-50%,-50%);width:min(32rem,90%);padding:2rem;z-index:10;background:#081a2b;line-height:1.6;box-shadow:0 0 0 100vmax #010611bb}#info button{margin-top:1rem}
+.focus aside,.flying aside,.flying .tools,.flying #hint{display:none}
+@media(max-width:900px),(max-aspect-ratio:6/5){aside{display:none}.brand{font-size:0;gap:0}.search{width:48%;left:37%}footer .minor,.modes time{display:none}header,footer{padding:0 .85rem}.tools{max-width:98%;gap:0}.tools button{padding:.7rem}.stats aside{display:flex;max-width:46%;width:46%;top:6rem;bottom:8rem;justify-content:start;overflow:auto;pointer-events:auto}.stats #west{left:2%}.stats #east{right:2%}.split{flex-wrap:wrap}.stats #hint{display:none}.stats .tools{bottom:3.3rem}}
+#destination{position:fixed;bottom:9%;left:50%;transform:translateX(-50%);width:min(94%,39rem);text-align:center;background:#051426f5;z-index:5;border-color:#53d9ca}#destination .row{justify-content:center;flex-wrap:wrap}#weather{font-size:1.32rem;line-height:1.6}#zone{display:block;margin-bottom:1rem}#go{background:#60ebcf;color:#081425}#destination h2{color:var(--ice);margin:.25rem}#destination p{margin:.45rem}
+</style></head><body>
+<canvas id="stars"></canvas><canvas id="globe"></canvas><canvas id="layer"></canvas>
+<header><div class="brand"><img src="/unity.png" alt="">GLOBAL <span>UNITY</span></div>
+<form class="search">⌕ <input aria-label="Localizar cidade, país ou coordenadas" placeholder="Cidade, país ou latitude, longitude" autocomplete="off"><div id="results"></div></form>
+<div class="modes"><time></time><button id="fs" title="Tela cheia">⛶ TV</button><button id="about" aria-label="Fontes e ajuda">?</button></div></header>
+<div id="hint">Arraste para girar · Clique para abrir o Google Maps</div>
+<aside id="west"><section><div class="row"><h3 style="color:var(--gold)">SISMOS</h3><small>USGS / 24 H</small></div><div class="row"><div class="big" id="count">—</div><div style="text-align:right"><small>MAIOR MAG.</small><br><strong id="peak">—</strong></div></div><p class="minor">Terremotos de magnitude ≥ 2,5</p><div id="bars"></div><div class="row"><small>−24 h</small><small>Eventos por hora</small><small>0 h</small></div></section>
+<section><h2>Últimos epicentros</h2><div id="quakes"></div></section></aside>
+<aside id="east"><section><div class="row"><h3>EVENTOS NATURAIS</h3><small>NASA</small></div><div class="row split"><div class="donut"><b>—</b></div><div class="legend"></div></div><p class="minor">Em aberto · janela de 30 dias</p></section>
+<section><h2>Registros mais recentes</h2><div id="events"></div></section></aside>
+<div class="tools"><button id="pause">Ⅱ Pausar</button><button id="minus" aria-label="Afastar">−</button><button id="plus" aria-label="Aproximar">＋</button><button id="home">◎ Início</button><button id="pins" aria-pressed="true">Pontos</button><button id="focus">Só globo</button></div>
+<footer><span id="coords">—</span><span class="minor" id="stamp">Consultando fontes…</span><span>NASA · USGS · GeoNames</span></footer>
+<section id="destination" hidden><h2 id="target"></h2><p id="weather"></p><small id="zone"></small><div class="row"><button id="stay">Ficar aqui</button><button id="go">Abrir Maps</button><button id="return">Voltar</button></div></section>
+<section id="info" hidden><h2>Sobre o Global Unity</h2>Escolha uma cidade ou capital na busca, ou clique diretamente no globo. A aproximação abre o Google Maps na mesma aba. Use Voltar para retornar. O ponto selecionado é enviado ao <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> para obter temperatura estimada e fuso, e ao Google ao abrir o Maps. Escolha Ficar aqui para interromper a abertura automática.<br><br>
+<a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/" target="_blank" rel="noreferrer">NASA Blue Marble</a> · julho de 2004, com relevo e batimetria. A textura não é uma imagem ao vivo.<br>
+<a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php" target="_blank" rel="noreferrer">USGS</a> · terremotos de magnitude 2,5 ou maior. <span id="qt"></span><br>
+<a href="https://eonet.gsfc.nasa.gov/docs/v3" target="_blank" rel="noreferrer">NASA EONET</a> · última posição de cada evento aberto com geometria de ponto na janela de 30 dias. <span id="et"></span><br>
+<a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames cities15000</a> · seleção local do Mint, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. A busca por país oferece a capital cadastrada. <button id="close">Voltar ao globo</button></section>
+<script src="/places.js"></script><script src="/globe.js"></script></body></html>
